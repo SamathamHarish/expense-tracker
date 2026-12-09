@@ -56,22 +56,34 @@ public class SecurityConfig {
     }
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) {
-        http.csrf(csrf->csrf.disable());
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
-        http.addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
+        http.cors(cors ->
+                cors.configurationSource(corsConfigurationSource())
+        );
 
-        http.sessionManagement(session->
-                session.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
+        http.csrf(csrf -> csrf.disable());
 
-        http.authorizeHttpRequests(auth->{
-           auth.requestMatchers("/api/users/register","/api/users/login","/swagger-ui/**",
-                           "/swagger-ui.html",
-                           "/v3/api-docs/**")
-                   .permitAll()
-                   .anyRequest()
-                   .authenticated();
+        http.addFilterBefore(
+                jwtAuthenticationFilter,
+                UsernamePasswordAuthenticationFilter.class
+        );
+
+        http.sessionManagement(session ->
+                session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
+        );
+
+        http.authorizeHttpRequests(auth -> {
+            auth.requestMatchers(
+                            "/api/users/register",
+                            "/api/users/login",
+                            "/swagger-ui/**",
+                            "/swagger-ui.html",
+                            "/v3/api-docs/**"
+                    ).permitAll()
+                    .anyRequest().authenticated();
         });
+
         return http.build();
     }
 }
