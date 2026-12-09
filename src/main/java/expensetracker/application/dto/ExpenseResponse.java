@@ -65,7 +65,7 @@ public class ExpenseResponse {
         this.createdAt = createdAt;
     }
 
-    public Long getUserId(Long id) {
+    public Long getUserId() {
         return userId;
     }
 

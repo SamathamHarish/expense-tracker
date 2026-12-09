@@ -2,7 +2,6 @@ package expensetracker.application.config;
 
 import expensetracker.application.entities.User;
 import expensetracker.application.repositories.UserRepository;
-import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.JwtException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -57,8 +56,14 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter{
                         .setAuthentication(authentication);
             }
 
-        }catch (JwtException e){
+        } catch (JwtException | IllegalArgumentException e) {
+            SecurityContextHolder.clearContext();
+
             response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            response.setContentType("application/json");
+            response.getWriter().write(
+                    "{\"message\":\"Invalid or expired JWT token\"}"
+            );
             return;
         }
 
