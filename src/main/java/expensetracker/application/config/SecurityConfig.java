@@ -34,7 +34,7 @@ public class SecurityConfig {
 
         configuration.setAllowedOrigins(
                 List.of("http://localhost:5173",
-                        "https://expense-tracker-frontend-kmr8094sa-samathamharish.vercel.app")
+                        "https://expense-tracker-frontend-8dpz.onrender.com/")
         );
 
         configuration.setAllowedMethods(
